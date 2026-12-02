@@ -40,9 +40,16 @@ def test_one_byte_archive_comment_regression(files):
         assert result.comment == b"\x00"
 
 
-def test_unicode_nested_binary_replacement(files):
+@pytest.mark.parametrize(
+    "name",
+    [
+        pytest.param("报告/年度报告.pdf", id="chinese"),
+        pytest.param("گزارش‌ها/گزارش.pdf", id="farsi"),
+        pytest.param("מסמכים/日本語/קובץ.bin", id="mixed-scripts"),
+    ],
+)
+def test_unicode_nested_binary_replacement(files, name):
     archive, source = files
-    name = "מסמכים/日本語/קובץ.bin"
     with zipfile.ZipFile(archive, "a") as original:
         original.writestr(name, b"old")
         original.writestr("a/b", b"\xff\x00\r\n")
