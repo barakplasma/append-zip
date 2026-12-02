@@ -1,0 +1,69 @@
+name: Extended testing
+
+on:
+  schedule:
+    - cron: '29 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_PYTHON: '3.12'
+  UV_VERSION: '0.13.9'
+
+jobs:
+  properties:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Run extended Hypothesis profile
+        env:
+          APPENDZIP_HYPOTHESIS_PROFILE: extended
+        run: |
+          mkdir -p test-results
+          uv run --locked pytest --junitxml=test-results/pytest.xml
+      - if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hypothesis-failures
+          include-hidden-files: true
+          path: |
+            .hypothesis/examples/
+            test-results/
+
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Run bounded Atheris malformed ZIP fuzzing
+        run: |
+          mkdir -p fuzz-artifacts
+          uv run --locked --group fuzz python scripts/fuzz_zip.py --seed "$RUNNER_TEMP/appendzip-corpus"
+          ulimit -f 1024
+          timeout --kill-after=10s 100s uv run --locked --group fuzz python scripts/fuzz_zip.py \
+            "$RUNNER_TEMP/appendzip-corpus" -max_len=16384 -max_total_time=60 -runs=20000 \
+            -timeout=5 -rss_limit_mb=512 -artifact_prefix=fuzz-artifacts/
+      - if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: atheris-failures
+          path: fuzz-artifacts/
