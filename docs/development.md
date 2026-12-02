@@ -26,6 +26,10 @@ mkdir -p fuzz-artifacts
 )
 ```
 
+## Benchmarking
+
+On Linux, run `python scripts/benchmark.py /path/to/original-checkout` to compare wall time and peak resident memory. The script runs each operation in a fresh Python process, alternates which version runs first, and reports medians over five runs. It verifies every resulting archive against the same expected member names and SHA-256 digests.
+
 ## Build and release
 
 ```sh

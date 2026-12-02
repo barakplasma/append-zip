@@ -15,7 +15,6 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 CHILD = """
 import json
-import resource
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -23,7 +22,10 @@ from appendzip.appendzip import appendzip
 
 start = perf_counter()
 appendzip(Path(sys.argv[1]), Path(sys.argv[2]), "target")
-print(json.dumps([perf_counter() - start, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss]))
+elapsed = perf_counter() - start
+with open("/proc/self/status") as status:
+    peak_rss = next(int(line.split()[1]) for line in status if line.startswith("VmHWM:"))
+print(json.dumps([elapsed, peak_rss]))
 """
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK_SIZE = 1024 * 1024
