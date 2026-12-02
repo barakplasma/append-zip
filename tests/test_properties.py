@@ -19,6 +19,8 @@ def contents(archive):
         return {name: result.read(name) for name in names}
 
 
+# Archive rewrites sync to disk, so runner I/O latency can vary between examples.
+@settings(deadline=None)
 @given(initial=st.dictionaries(NAMES, PAYLOADS), name=NAMES, payload=PAYLOADS)
 def test_round_trip_and_logical_idempotence(initial, name, payload):
     with TemporaryDirectory() as directory:
@@ -59,4 +61,4 @@ class ArchiveOperations(RuleBasedStateMachine):
 
 
 TestArchiveOperations = ArchiveOperations.TestCase
-TestArchiveOperations.settings = settings(stateful_step_count=30)
+TestArchiveOperations.settings = settings(stateful_step_count=30, deadline=None)
