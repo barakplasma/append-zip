@@ -1,5 +1,67 @@
 [build-system]
-# These are the assumed default build requirements from pip:
-# https://pip.pypa.io/en/stable/reference/pip/#pep-517-and-518-support
-requires = ["setuptools>=43.0.0", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "appendzip"
+version = "0.2.0"
+description = "Add or replace a file in an existing ZIP archive atomically"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+authors = [{name = "Michael Salaverry", email = "barakplasma@gmail.com"}]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/barakplasma/append-zip"
+Issues = "https://github.com/barakplasma/append-zip/issues"
+Downloads = "https://barakplasma.github.io/append-zip/"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.130",
+    "mypy>=1.15",
+    "pytest>=8.3",
+    "pytest-cov>=6",
+    "ruff>=0.11",
+    "twine>=6.1",
+]
+fuzz = ["atheris>=3; sys_platform == 'linux' and python_version == '3.12'"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+appendzip = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "scripts/check_tag.py", "scripts/collect_downloads.py", "scripts/coverage_badge.py", "scripts/smoke_install.py"]
+
+[tool.coverage.run]
+branch = true
+source = ["appendzip"]
+
+[tool.coverage.report]
+show_missing = true

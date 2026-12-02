@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>appendzip downloads</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="downloads.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://github.com/barakplasma/append-zip">appendzip on GitHub</a>
+      <h1>PyPI downloads</h1>
+      <p>Download events can include repeat downloads and automated installs. Unique-user counts are unavailable. PyPI mirror traffic is excluded.</p>
+    </header>
+    <div id="dashboard" hidden>
+      <dl class="metrics">
+        <div><dt>Cumulative recorded downloads</dt><dd id="cumulative"></dd></div>
+        <div><dt>7-day average</dt><dd id="average-7"></dd></div>
+        <div><dt>30-day average</dt><dd id="average-30"></dd></div>
+      </dl>
+      <p id="summary"></p>
+      <h2>Monthly recorded downloads</h2>
+      <table>
+        <thead><tr><th scope="col">Month (UTC)</th><th scope="col">Downloads</th><th scope="col">Days recorded</th></tr></thead>
+        <tbody id="months"></tbody>
+      </table>
+    </div>
+    <p id="status" role="status">Loading download history…</p>
+    <noscript><p>Enable JavaScript to display the dashboard or <a href="downloads.json">view the recorded counts</a>.</p></noscript>
+    <footer><a href="downloads.json">Daily JSON</a> · <a href="https://pypistats.org/packages/appendzip">PyPI Stats source</a></footer>
+  </main>
+</body>
+</html>
