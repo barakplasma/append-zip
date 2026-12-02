@@ -68,6 +68,8 @@ jobs:
 
   deploy:
     needs: build
+    # The collector is skipped on push, so check the build result explicitly.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

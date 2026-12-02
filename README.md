@@ -17,7 +17,8 @@ from pathlib import Path
 
 from appendzip.appendzip import appendzip
 
-appendzip(Path("backup.zip"), Path("report.pdf"), "reports/דוח.pdf")
+appendzip(Path("backup.zip"), Path("report.pdf"), "报告/年度报告.pdf")
+appendzip(Path("backup.zip"), Path("report.pdf"), "گزارش‌ها/گزارش.pdf")
 ```
 
 `appendzip(dest, file_to_include, arcname)` returns `None` and accepts strings and path-like objects for both filesystem paths. Create an empty archive with `zipfile.ZipFile(dest, "w")` if you are starting from scratch.
