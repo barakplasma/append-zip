@@ -1,3 +1,5 @@
-def main() -> None:
-    """Entry point for the application script"""
-    print("Call your main application code here")
+"""Add or replace a file in an existing ZIP archive."""
+
+from appendzip.appendzip import appendzip
+
+__all__ = ["appendzip"]

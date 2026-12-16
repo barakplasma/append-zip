@@ -23,6 +23,13 @@ def files(tmp_path):
     return archive, source
 
 
+def test_package_exports_function_and_keeps_submodule_import():
+    import appendzip as package
+
+    assert package.appendzip is appendzip
+    assert package.__all__ == ["appendzip"]
+
+
 def test_nested_empty_file_regression(files):
     archive, source = files
     appendzip(archive, source, "a/a")

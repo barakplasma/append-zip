@@ -15,7 +15,7 @@ python -m pip install appendzip
 ```python
 from pathlib import Path
 
-from appendzip.appendzip import appendzip
+from appendzip import appendzip
 
 appendzip(Path("backup.zip"), Path("report.pdf"), "报告/年度报告.pdf")
 appendzip(Path("backup.zip"), Path("report.pdf"), "گزارش‌ها/گزارش.pdf")
