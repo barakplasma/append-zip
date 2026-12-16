@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 import atheris
 
 with atheris.instrument_imports():
-    from appendzip.appendzip import appendzip
+    from appendzip import appendzip
 
 MAX_INPUT = 16 * 1024
 MAX_EXPANDED = 256 * 1024

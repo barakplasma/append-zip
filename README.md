@@ -15,7 +15,7 @@ python -m pip install appendzip
 ```python
 from pathlib import Path
 
-from appendzip.appendzip import appendzip
+from appendzip import appendzip
 
 appendzip(Path("backup.zip"), Path("report.pdf"), "报告/年度报告.pdf")
 appendzip(Path("backup.zip"), Path("report.pdf"), "گزارش‌ها/گزارش.pdf")
@@ -23,7 +23,19 @@ appendzip(Path("backup.zip"), Path("report.pdf"), "گزارش‌ها/گزارش.
 
 `appendzip(dest, file_to_include, arcname)` returns `None` and accepts strings and path-like objects for both filesystem paths. Create an empty archive with `zipfile.ZipFile(dest, "w")` if you are starting from scratch.
 
-Version 0.2.0 supports CPython 3.11–3.14 on Linux, Windows, and macOS. Python 3.6–3.10, previously allowed by the package metadata, have reached upstream end of support. The new minimum keeps the supported matrix on Python branches receiving security fixes.
+Version 1.0.0 supports CPython 3.11–3.14 on Linux, Windows, and macOS. Python 3.6–3.10, previously allowed by the package metadata, have reached upstream end of support. The new minimum keeps the supported matrix on Python branches receiving security fixes.
+
+### Upgrading from 0.1
+
+Version 1.0.0 breaks the 0.1 import path. Import the function from the package root:
+
+```python
+import appendzip
+
+appendzip.appendzip("backup.zip", "report.pdf", "report.pdf")
+```
+
+`from appendzip.appendzip import appendzip` and the placeholder `appendzip.main()` no longer exist.
 
 ## What happens to the archive
 

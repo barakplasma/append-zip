@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from appendzip.appendzip import appendzip
+from appendzip import appendzip
 
 
 def main(version: str) -> None:

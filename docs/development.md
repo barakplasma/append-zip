@@ -36,7 +36,7 @@ On Linux, run `python scripts/benchmark.py /path/to/original-checkout` to compar
 uv build --no-sources
 uv run --locked twine check --strict dist/*
 for artifact in dist/*.tar.gz dist/*.whl; do
-  uv run --isolated --no-project --with "./$artifact" -- python scripts/smoke_install.py 0.2.0
+  uv run --isolated --no-project --with "./$artifact" -- python scripts/smoke_install.py 1.0.0
 done
 ```
 
@@ -46,7 +46,7 @@ Publishing is disabled during PyPI account recovery. After recovery, configure t
 
 1. In GitHub, create a `pypi` environment, restrict deployment to version tags, and require maintainer approval where the repository plan supports required reviewers.
 2. In the existing `appendzip` project on PyPI, add a GitHub Actions Trusted Publisher. Enter owner `barakplasma`, repository `append-zip`, workflow filename `release.yml`, and environment `pypi`.
-3. Set the repository variable `APPENDZIP_ENABLE_PYPI_PUBLISH` to `true` only once the maintainer is ready to publish from version tags. After approval, tag the verified commit, for example `v0.2.0`, and push that tag explicitly. The publish job uses GitHub's OIDC token. Existing credentials remain available until the maintainer decides they can be removed.
+3. Set the repository variable `APPENDZIP_ENABLE_PYPI_PUBLISH` to `true` only once the maintainer is ready to publish from version tags. After approval, tag the verified commit, for example `v1.0.0`, and push that tag explicitly. The publish job uses GitHub's OIDC token. Existing credentials remain available until the maintainer decides they can be removed.
 
 ## Download dashboard
 

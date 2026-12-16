@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from appendzip.appendzip import appendzip
+from appendzip import appendzip
 
-implementation = importlib.import_module("appendzip.appendzip")
+implementation = importlib.import_module("appendzip._core")
 
 
 @pytest.fixture
@@ -21,6 +21,14 @@ def files(tmp_path):
         pass
     source.write_bytes(b"")
     return archive, source
+
+
+def test_package_root_is_the_public_api():
+    import appendzip as package
+
+    assert package.appendzip is appendzip
+    assert package.__all__ == ["appendzip"]
+    assert not hasattr(package, "main")
 
 
 def test_nested_empty_file_regression(files):

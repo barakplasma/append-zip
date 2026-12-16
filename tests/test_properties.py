@@ -6,7 +6,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from hypothesis.stateful import RuleBasedStateMachine, invariant, rule
 
-from appendzip.appendzip import appendzip
+from appendzip import appendzip
 
 NAMES = st.sampled_from(["a", "b", "a/nested", "מסמכים/שלום", "雪/😀", "c/file.bin"])
 PAYLOADS = st.binary(max_size=8192)
