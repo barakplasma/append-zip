@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 from time import perf_counter
-from appendzip.appendzip import appendzip
+from appendzip import appendzip
 
 start = perf_counter()
 appendzip(Path(sys.argv[1]), Path(sys.argv[2]), "target")
